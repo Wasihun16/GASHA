@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GASHA | File Integrity</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ጋሻ | GASHA</div>
+        <a href="/" class="nav-button">Home</a>
+    </nav>
+
+    <section class="encrypt-section">
+
+        <h1>File Integrity Verification</h1>
+
+        <p>
+            Calculate and verify file integrity using SHA-256.
+        </p>
+
+        <form method="POST"
+              action="/integrity"
+              enctype="multipart/form-data">
+
+            <label for="file">Select a file</label>
+
+            <input
+                type="file"
+                id="file"
+                name="file"
+                required
+            >
+
+            <label for="expected_hash">
+                Expected SHA-256 hash (optional)
+            </label>
+
+            <textarea
+                id="expected_hash"
+                name="expected_hash"
+                placeholder="Paste the original SHA-256 hash here..."
+            ></textarea>
+
+            <button type="submit" class="primary-button">
+                Verify File
+            </button>
+
+        </form>
+
+        {% if file_hash %}
+
+            <div class="result-box">
+
+                <h3>Calculated SHA-256 Hash</h3>
+
+                <textarea readonly>{{ file_hash }}</textarea>
+
+                {% if result %}
+                    <h3>Verification Result</h3>
+                    <p>{{ result }}</p>
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

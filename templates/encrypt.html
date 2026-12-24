@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GASHA | Encryption & Decryption</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="logo">ጋሻ | GASHA</div>
+        <a href="/" class="nav-button">Home</a>
+    </nav>
+
+
+    <!-- ENCRYPTION -->
+
+    <section class="encrypt-section">
+
+        <h1>Message Encryption</h1>
+
+        <p>
+            Protect your messages using AES-256-GCM encryption.
+        </p>
+
+        <form method="POST" action="/encrypt">
+
+            <label for="message">Enter your original message</label>
+
+            <textarea
+                id="message"
+                name="message"
+                placeholder="Type your message here..."
+                required
+            ></textarea>
+
+            <button type="submit" class="primary-button">
+                Encrypt Message
+            </button>
+
+        </form>
+
+        {% if encrypted_message %}
+
+            <div class="result-box">
+
+                <h3>Encrypted Message</h3>
+
+                <textarea readonly>{{ encrypted_message }}</textarea>
+
+                <h3>Secret Key</h3>
+
+                <textarea readonly>{{ secret_key }}</textarea>
+
+                <p>
+                    Keep your secret key private. You need it to decrypt
+                    this message.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- DECRYPTION -->
+
+    <section class="encrypt-section">
+
+        <h1>Message Decryption</h1>
+
+        <p>
+            Restore your original message using its encrypted data
+            and secret key.
+        </p>
+
+        <form method="POST" action="/decrypt">
+
+            <label for="encrypted_message">
+                Enter encrypted message
+            </label>
+
+            <textarea
+                id="encrypted_message"
+                name="encrypted_message"
+                placeholder="Paste your encrypted message..."
+                required
+            ></textarea>
+
+            <label for="secret_key">
+                Enter your original secret key
+            </label>
+
+            <textarea
+                id="secret_key"
+                name="secret_key"
+                placeholder="Paste your secret key..."
+                required
+            ></textarea>
+
+            <button type="submit" class="primary-button">
+                Decrypt Message
+            </button>
+
+        </form>
+
+        {% if decrypted_message is not none %}
+
+            <div class="result-box">
+
+                <h3>Decrypted Message</h3>
+
+                <textarea readonly>{{ decrypted_message }}</textarea>
+
+            </div>
+
+        {% endif %}
+
+        {% if error %}
+
+            <div class="error-message">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

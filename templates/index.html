@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="GASHA is an AI-powered cybersecurity platform for encryption, decryption, file integrity, and password security.">
+
+    <meta name="theme-color" content="#0b1120">
+
+    <title>GASHA | AI-Powered Cybersecurity Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ጋሻ | GASHA
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#tools">Security Tools</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <a href="/encrypt" class="nav-button">
+            Get Started
+        </a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <main id="home" class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+                🛡️ AI-POWERED CYBERSECURITY
+            </span>
+
+            <h1>
+                Protect Your Digital World
+                <span>With GASHA</span>
+            </h1>
+
+            <p class="hero-description">
+                Secure your digital information with modern
+                encryption, decryption, file integrity
+                verification, and password security tools.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#tools" class="primary-button">
+                    Explore Security Tools
+                </a>
+
+                <a href="#about" class="secondary-button">
+                    Learn More
+                </a>
+
+            </div>
+
+            <p class="hero-tagline">
+                ENCRYPT • DECRYPT • PROTECT • VERIFY
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- SECURITY TOOLS SECTION -->
+
+    <section id="tools" class="tools-section">
+
+        <div class="section-heading">
+
+            <span class="section-badge">
+                OUR SECURITY TOOLS
+            </span>
+
+            <h2>
+                Protect Your Digital Assets
+            </h2>
+
+            <p>
+                Explore our security tools designed to help
+                protect information, verify files, and
+                strengthen password security.
+            </p>
+
+        </div>
+
+
+        <div class="tools-container">
+
+
+            <!-- ENCRYPTION AND DECRYPTION -->
+
+            <div class="tool-card">
+
+                <div class="tool-icon">🔐</div>
+
+                <h3>
+                    Encryption & Decryption
+                </h3>
+
+                <p>
+                    Protect messages using AES-256-GCM
+                    authenticated encryption. Encrypt
+                    information and decrypt it using
+                    the corresponding secret key.
+                </p>
+
+                <a href="/encrypt" class="tool-link">
+                    Explore Tool →
+                </a>
+
+            </div>
+
+
+            <!-- FILE INTEGRITY -->
+
+            <div class="tool-card">
+
+                <div class="tool-icon">🛡️</div>
+
+                <h3>
+                    File Integrity
+                </h3>
+
+                <p>
+                    Calculate SHA-256 cryptographic hashes
+                    and compare file hashes to identify
+                    unexpected changes to file contents.
+                </p>
+
+                <a href="/integrity" class="tool-link">
+                    Explore Tool →
+                </a>
+
+            </div>
+
+
+            <!-- PASSWORD SECURITY -->
+
+            <div class="tool-card">
+
+                <div class="tool-icon">🔑</div>
+
+                <h3>
+                    Password Security
+                </h3>
+
+                <p>
+                    Generate and verify password hashes
+                    using Argon2, a modern password-hashing
+                    algorithm designed to protect stored
+                    password credentials.
+                </p>
+
+                <a href="/password" class="tool-link">
+                    Explore Tool →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about" class="about-section">
+
+        <div class="section-heading">
+
+            <span class="section-badge">
+                ABOUT GASHA
+            </span>
+
+            <h2>
+                Your Digital Security Shield
+            </h2>
+
+            <p>
+                GASHA is an AI-powered cybersecurity
+                platform developed to demonstrate modern
+                information security technologies.
+
+                The platform brings together encryption,
+                cryptographic hashing, password security,
+                and intelligent security assistance
+                in one place.
+
+                Our mission is to make digital security
+                easier to understand and apply.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="logo">
+            ጋሻ | GASHA
+        </div>
+
+        <p>
+            ENCRYPT • DECRYPT • PROTECT • VERIFY
+        </p>
+
+        <p class="copyright">
+            © 2026 GASHA Cybersecurity Project.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
