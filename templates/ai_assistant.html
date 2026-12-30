@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="GASHA AI cybersecurity learning assistant.">
+
+    <title>GASHA | AI Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='images/gasha-logo.png') }}"
+             alt="GASHA Logo">
+    </a>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}" class="nav-button">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+    </div>
+
+</nav>
+
+
+<!-- MAIN AI ASSISTANT SECTION -->
+<section class="encrypt-section">
+
+    <h1>GASHA AI Assistant</h1>
+
+    <p>Your cybersecurity learning assistant.</p>
+
+
+    <!-- QUESTION FORM -->
+    <form method="POST" class="result-box">
+
+        <label for="question">
+            Ask a cybersecurity question
+        </label>
+
+        <textarea
+            id="question"
+            name="question"
+            rows="5"
+            maxlength="2000"
+            placeholder="Ask about encryption, file integrity, password security..."
+            required>{{ question }}</textarea>
+
+        <button type="submit" class="primary-btn">
+            Ask GASHA AI
+        </button>
+
+    </form>
+
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+
+    <div class="result-box">
+        <h2>Notice</h2>
+        <p>{{ error }}</p>
+    </div>
+
+    {% endif %}
+
+
+    <!-- AI RESPONSE -->
+    {% if answer_html %}
+
+    <div class="result-box ai-response">
+
+        <h2>GASHA AI Response</h2>
+
+        <div class="ai-response-content">
+            {{ answer_html | safe }}
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GASHA | Register</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .register-login-link {
+            margin-top: 22px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .register-login-link a {
+            color: var(--blue-light);
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .register-login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/gasha-logo.png') }}"
+                 alt="GASHA Logo">
+        </a>
+
+        <a href="/" class="nav-button">Home</a>
+    </nav>
+
+    <section class="encrypt-section">
+
+        <h1>Create Account</h1>
+
+        <p>Join GASHA and explore our security tools.</p>
+
+        {% for message in get_flashed_messages() %}
+            <div class="error-message">{{ message }}</div>
+        {% endfor %}
+
+        <form method="POST">
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                minlength="3"
+                required
+                placeholder="Choose a username"
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                required
+                placeholder="Choose a password"
+            >
+
+            <button type="submit" class="primary-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="register-login-link">
+            Already registered?
+            <a href="/login">Login here</a>
+        </p>
+
+    </section>
+
+</body>
+</html>

@@ -7,35 +7,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="GASHA is an AI-powered cybersecurity platform for encryption, decryption, file integrity, and password security.">
+          content="GASHA is an AI-powered cybersecurity platform for encryption, decryption, file integrity, password security, and AI cybersecurity assistance.">
 
-    <meta name="theme-color" content="#0b1120">
+    <meta name="theme-color" content="#080f1e">
+
+    <link rel="icon" type="image/png"
+          href="{{ url_for('static', filename='images/gasha-logo.png') }}">
 
     <title>GASHA | AI-Powered Cybersecurity Platform</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-    <!-- NAVIGATION BAR -->
+    <!-- NAVIGATION -->
 
     <nav class="navbar">
 
-        <div class="logo">
-            ጋሻ | GASHA
-        </div>
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/gasha-logo.png') }}"
+                 alt="GASHA Cybersecurity Logo">
+        </a>
 
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
-            <li><a href="#tools">Security Tools</a></li>
+            <li><a href="#tools">Explore Tools</a></li>
             <li><a href="#about">About</a></li>
         </ul>
 
-        <a href="/encrypt" class="nav-button">
-            Get Started
-        </a>
+        <div class="nav-actions">
+            <a href="/login" class="nav-button">Login</a>
+            <a href="/register" class="primary-button">Get Started</a>
+        </div>
 
     </nav>
 
@@ -44,62 +52,95 @@
 
     <main id="home" class="hero">
 
-        <div class="hero-content">
+        <div class="hero-container">
 
-            <span class="hero-badge">
-                🛡️ AI-POWERED CYBERSECURITY
-            </span>
+            <div class="hero-content">
 
-            <h1>
-                Protect Your Digital World
-                <span>With GASHA</span>
-            </h1>
+                <span class="hero-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    AI-POWERED CYBERSECURITY
+                </span>
 
-            <p class="hero-description">
-                Secure your digital information with modern
-                encryption, decryption, file integrity
-                verification, and password security tools.
-            </p>
+                <h1>
+                    Protect Your Digital World
+                    <span>With GASHA</span>
+                </h1>
 
-            <div class="hero-buttons">
+                <p class="hero-description">
+                    Secure your digital information with modern
+                    encryption, decryption, file integrity
+                    verification, password security, and intelligent
+                    cybersecurity assistance.
+                </p>
 
-                <a href="#tools" class="primary-button">
-                    Explore Security Tools
-                </a>
+                <div class="hero-actions">
 
-                <a href="#about" class="secondary-button">
-                    Learn More
-                </a>
+                    <a href="#tools" class="explore-main-btn">
+                        <span>Explore Security Tools</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                </div>
+
+                <p class="hero-tagline">
+                    ENCRYPT • DECRYPT • PROTECT • VERIFY
+                </p>
+
+                <div class="hero-trust">
+                    <span><i class="fa-solid fa-lock"></i> AES-256-GCM</span>
+                    <span><i class="fa-solid fa-shield-halved"></i> SHA-256</span>
+                    <span><i class="fa-solid fa-key"></i> ARGON2</span>
+                </div>
 
             </div>
 
-            <p class="hero-tagline">
-                ENCRYPT • DECRYPT • PROTECT • VERIFY
-            </p>
+
+            <!-- ANIMATED CYBERSECURITY IMAGE -->
+
+            <div class="hero-visual">
+
+                <div class="visual-glow"></div>
+
+                <img
+                    src="{{ url_for('static', filename='images/gasha_slow.gif') }}"
+                    alt="GASHA cybersecurity shield and digital protection"
+                    class="hero-image"
+                >
+
+                <div class="visual-label">
+                    <span class="status-dot"></span>
+                    DIGITAL PROTECTION ACTIVE
+                </div>
+
+            </div>
 
         </div>
 
     </main>
 
 
-    <!-- SECURITY TOOLS SECTION -->
+    <!-- SECURITY TOOLS -->
 
     <section id="tools" class="tools-section">
 
         <div class="section-heading">
 
             <span class="section-badge">
+                <i class="fa-solid fa-shield-halved"></i>
                 OUR SECURITY TOOLS
             </span>
 
-            <h2>
-                Protect Your Digital Assets
-            </h2>
+            <h2>Explore Security Tools</h2>
 
             <p>
-                Explore our security tools designed to help
-                protect information, verify files, and
-                strengthen password security.
+                Discover powerful tools designed to protect information,
+                verify files, strengthen digital security, and learn
+                cybersecurity.
             </p>
 
         </div>
@@ -107,77 +148,132 @@
 
         <div class="tools-container">
 
+            <!-- ENCRYPTION -->
 
-            <!-- ENCRYPTION AND DECRYPTION -->
+            <article class="tool-card">
 
-            <div class="tool-card">
+                <div class="tool-top">
 
-                <div class="tool-icon">🔐</div>
+                    <div class="tool-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
 
-                <h3>
-                    Encryption & Decryption
-                </h3>
+                    <span class="tool-number">01</span>
+
+                </div>
+
+                <span class="tool-category">DATA PROTECTION</span>
+
+                <h3>Encryption & Decryption</h3>
 
                 <p>
-                    Protect messages using AES-256-GCM
-                    authenticated encryption. Encrypt
-                    information and decrypt it using
-                    the corresponding secret key.
+                    Protect messages using AES-256-GCM authenticated
+                    encryption. Encrypt information and decrypt it
+                    using the corresponding secret key.
                 </p>
 
                 <a href="/encrypt" class="tool-link">
-                    Explore Tool →
+                    <span>Explore Tool</span>
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
-            </div>
+            </article>
 
 
             <!-- FILE INTEGRITY -->
 
-            <div class="tool-card">
+            <article class="tool-card">
 
-                <div class="tool-icon">🛡️</div>
+                <div class="tool-top">
 
-                <h3>
-                    File Integrity
-                </h3>
+                    <div class="tool-icon">
+                        <i class="fa-solid fa-file-shield"></i>
+                    </div>
+
+                    <span class="tool-number">02</span>
+
+                </div>
+
+                <span class="tool-category">FILE VERIFICATION</span>
+
+                <h3>File Integrity</h3>
 
                 <p>
-                    Calculate SHA-256 cryptographic hashes
-                    and compare file hashes to identify
-                    unexpected changes to file contents.
+                    Calculate SHA-256 cryptographic hashes and
+                    compare file hashes to identify unexpected
+                    changes to file contents.
                 </p>
 
                 <a href="/integrity" class="tool-link">
-                    Explore Tool →
+                    <span>Explore Tool</span>
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
-            </div>
+            </article>
 
 
             <!-- PASSWORD SECURITY -->
 
-            <div class="tool-card">
+            <article class="tool-card">
 
-                <div class="tool-icon">🔑</div>
+                <div class="tool-top">
 
-                <h3>
-                    Password Security
-                </h3>
+                    <div class="tool-icon">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+
+                    <span class="tool-number">03</span>
+
+                </div>
+
+                <span class="tool-category">CREDENTIAL SECURITY</span>
+
+                <h3>Password Security</h3>
 
                 <p>
-                    Generate and verify password hashes
-                    using Argon2, a modern password-hashing
-                    algorithm designed to protect stored
-                    password credentials.
+                    Generate and verify password hashes using Argon2,
+                    a modern password-hashing algorithm designed
+                    to protect stored password credentials.
                 </p>
 
                 <a href="/password" class="tool-link">
-                    Explore Tool →
+                    <span>Explore Tool</span>
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
-            </div>
+            </article>
 
+
+            <!-- GASHA AI ASSISTANT -->
+
+            <article class="tool-card ai-tool-card">
+
+                <div class="tool-top">
+
+                    <div class="tool-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <span class="tool-number">04</span>
+
+                </div>
+
+                <span class="tool-category">INTELLIGENT SECURITY</span>
+
+                <h3>GASHA AI Assistant</h3>
+
+                <p>
+                    Learn cybersecurity concepts, understand security
+                    technologies, and get educational guidance about
+                    encryption, hashing, and digital protection.
+                </p>
+
+                <a href="/ai-assistant" class="tool-link">
+                    <span>Explore AI Assistant</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </article>
 
         </div>
 
@@ -188,29 +284,52 @@
 
     <section id="about" class="about-section">
 
-        <div class="section-heading">
+        <div class="about-container">
 
-            <span class="section-badge">
-                ABOUT GASHA
-            </span>
+            <div class="about-content">
 
-            <h2>
-                Your Digital Security Shield
-            </h2>
+                <span class="section-badge">ABOUT GASHA</span>
 
-            <p>
-                GASHA is an AI-powered cybersecurity
-                platform developed to demonstrate modern
-                information security technologies.
+                <h2>Your Digital Security Shield</h2>
 
-                The platform brings together encryption,
-                cryptographic hashing, password security,
-                and intelligent security assistance
-                in one place.
+                <p>
+                    GASHA is an AI-powered cybersecurity platform
+                    developed to demonstrate modern information
+                    security technologies.
+                </p>
 
-                Our mission is to make digital security
-                easier to understand and apply.
-            </p>
+                <p>
+                    The platform brings together encryption,
+                    cryptographic hashing, password security,
+                    and intelligent security assistance in one place.
+                </p>
+
+                <p>
+                    Our mission is to make digital security
+                    easier to understand and apply.
+                </p>
+
+                <a href="#tools" class="explore-main-btn">
+                    <span>Discover Our Tools</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="about-visual">
+
+                <div class="about-shield">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="about-orbit orbit-one"></div>
+                <div class="about-orbit orbit-two"></div>
+
+                <span class="about-caption">
+                    SECURE YOUR DIGITAL WORLD
+                </span>
+
+            </div>
 
         </div>
 
@@ -221,22 +340,77 @@
 
     <footer class="footer">
 
-        <div class="logo">
-            ጋሻ | GASHA
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="footer-logo">
+                    <img src="{{ url_for('static', filename='images/gasha-logo.png') }}"
+                         alt="GASHA Logo">
+                </a>
+
+                <p class="footer-tagline">
+                    ENCRYPT • DECRYPT • PROTECT • VERIFY
+                </p>
+
+                <p class="footer-description">
+                    AI-Powered Cybersecurity Platform.
+                </p>
+
+            </div>
+
+
+            <div class="footer-social">
+
+                <h3>Follow GASHA</h3>
+
+                <div class="social-links">
+
+                    <a href="https://github.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://t.me/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <p>
-            ENCRYPT • DECRYPT • PROTECT • VERIFY
-        </p>
 
-        <p class="copyright">
-            © 2026 GASHA Cybersecurity Project.
-            All rights reserved.
-        </p>
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 GASHA Cybersecurity Project.
+                All rights reserved.
+            </p>
+
+        </div>
 
     </footer>
 
-
 </body>
-
 </html>
